@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>SQL فخم | دليل قواعد البيانات</title>
+    <!-- Google Fonts - خطوط عربية عصرية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (الأيقونات) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f8faff 0%, #eef2f7 100%);
+            color: #1a2639;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* ===== الهيدر الفخم ===== */
+        .hero {
+            background: linear-gradient(135deg, #0b2f5c, #132e4d);
+            color: white;
+            padding: 30px 25px;
+            border-radius: 50px 50px 50px 0;
+            box-shadow: 0 20px 30px -8px rgba(0,20,40,0.25);
+            margin-bottom: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .hero i {
+            font-size: 70px;
+            color: #ffd966;
+            text-shadow: 0 0 15px #ffb347;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff, #d4e6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            text-shadow: 0 0 8px rgba(0,123,255,0.3);
+        }
+
+        .hero span {
+            font-size: 24px;
+            display: block;
+            color: #bdd9ff;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* ===== بطاقات الأقسام ===== */
+        .sections-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 35px 35px 35px 0;
+            box-shadow: 0 12px 25px -8px rgba(0, 32, 64, 0.15);
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 30px -6px rgba(21, 80, 150, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* رأس البطاقة - قابل للنقر */
+        .card-header {
+            background: linear-gradient(105deg, #ffffff 0%, #f3f9ff 100%);
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .card-header:hover {
+            background: linear-gradient(105deg, #ecf5fd 0%, #e2f0ff 100%);
+            border-bottom: 2px solid #2a6f97;
+        }
+
+        .card-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0e3b5e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header h2 i {
+            color: #2a6f97;
+            font-size: 28px;
+            width: 35px;
+            text-align: center;
+        }
+
+        .toggle-icon {
+            font-size: 30px;
+            color: #2a6f97;
+            transition: transform 0.35s ease;
+        }
+
+        /* محتوى البطاقة */
+        .card-content {
+            padding: 25px 30px;
+            background: white;
+            border-top: 1px solid #e3eef9;
+            display: block;
+        }
+
+        /* عند إخفاء المحتوى */
+        .card-content.hidden {
+            display: none;
+        }
+
+        /* تنسيق النصوص والأكواد */
+        .card-content p {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: #1f3a4b;
+            font-weight: 450;
+        }
+
+        .sql-example {
+            background: #1e2a3a;
+            color: #e6f7ff;
+            padding: 18px 20px;
+            border-radius: 20px 20px 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 18px;
+            margin: 22px 0;
+            box-shadow: inset 0 0 0 1px #3f5e75, 0 8px 12px rgba(0,0,0,0.2);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-left: 6px solid #ffb74d;
+        }
+
+        .sql-example code {
+            font-weight: 600;
+            color: #ffe08c;
+        }
+
+        ul, ol {
+            margin-right: 25px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #1f4a5c;
+        }
+
+        .highlight {
+            background: #fff2cf;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #0c4a6e;
+        }
+
+        /* ستايل الجوال تحسينات */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 20px 15px;
+                border-radius: 30px 30px 30px 0;
+            }
+            .hero i {
+                font-size: 55px;
+            }
+            .hero h1 {
+                font-size: 44px;
+            }
+            .card-header h2 {
+                font-size: 22px;
+            }
+            .card-header h2 i {
+                font-size: 24px;
+            }
+            .card-content {
+                padding: 18px 20px;
+            }
+            .card-content p {
+                font-size: 17px;
+            }
+            .sql-example {
+                font-size: 15px;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero i {
+                font-size: 45px;
+            }
+            .card-header {
+                padding: 15px 18px;
+            }
+            .card-header h2 {
+                font-size: 20px;
+            }
+        }
+
+        /* قسم عام إضافي مميز */
+        .extra-note {
+            background: linear-gradient(120deg, #d3e5f7, #c2dff2);
+            border-radius: 25px 25px 25px 0;
+            padding: 22px 25px;
+            margin-top: 25px;
+            color: #073b4f;
+            font-weight: 600;
+            border-right: 12px solid #0e5f8e;
+        }
+
+        footer {
+            margin-top: 55px;
+            text-align: center;
+            color: #386a7c;
+            font-size: 18px;
+            padding: 15px;
+            border-top: 2px dashed #9ac7d9;
+        }
+
+        footer i {
+            color: #d97706;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر: رسمة داته بيس + SQL فخم -->
+        <div class="hero">
+            <i class="fas fa-database"></i>
+            <h1>SQL <span>لغة قواعد البيانات العظمى</span></h1>
+        </div>
+
+        <!-- الأقسام قابلة للطي - كل قسم بطاقة -->
+        <div class="sections-grid" id="sectionsContainer">
+            <!-- 1. إنشاء قاعدة البيانات -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-database"></i> 🔹 إنشاء قاعدة البيانات</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>📌 <span class="highlight">طريقة إنشاء قاعدة بيانات وجداول</span> — بأسلوب احترافي وكأنك تبني صرحاً عملاقاً.</p>
+                    <div class="sql-example">
+                        <code>-- إنشاء قاعدة بيانات جديدة<br>CREATE DATABASE SchoolDB;<br><br>-- استخدام القاعدة<br>USE SchoolDB;<br><br>-- إنشاء جدول الطلاب<br>CREATE TABLE Students (<br>    StudentID INT PRIMARY KEY,<br>    FullName VARCHAR(100) NOT NULL,<br>    Age INT,<br>    Email VARCHAR(255) UNIQUE<br>);</code>
+                    </div>
+                    <p>💡 <strong>شرح سريع:</strong> أول خطوة تسويها هي إنشاء قاعدة البيانات، بعدين تختارها، وتسوي الجداول اللي تحتوي على الأعمدة والأنواع. الوضوح في التسمية والنوع يسهل عليك كل شيء.</p>
+                </div>
+            </div>
+
+            <!-- 2. ادخال البيانات -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-arrow-up-from-bracket"></i> 🔹 ادخال البيانات</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>📥 <span class="highlight">INSERT INTO</span> — كيف تحط بيانات حقيقية داخل جداولك؟ سهلة جداً.</p>
+                    <div class="sql-example">
+                        <code>-- ادخال سجل كامل<br>INSERT INTO Students (StudentID, FullName, Age, Email)<br>VALUES (101, 'سارة أحمد', 20, 'sara@example.com');<br><br>-- ادخال بدون تحديد كل الأعمدة (العمود اللي يقبل NULL)<br>INSERT INTO Students (StudentID, FullName)<br>VALUES (102, 'خالد محمود');</code>
+                    </div>
+                    <p>🎯 تقدر تدخل بيانات دفعة واحدة أو سجل سجل. الأفضل تستخدم القيم المباشرة وتتأكد من تطابق الأنواع.</p>
+                </div>
+            </div>
+
+            <!-- 3. القيود (Constraints) -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-ban"></i> 🔹 القيود (Constraints)</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>🚧 <span class="highlight">القيود تحمي بياناتك من الفوضى</span> — تضمن الصحة والنظام.</p>
+                    <ul>
+                        <li><strong>PRIMARY KEY:</strong> ما يتكرر وما يكون فارغ.</li>
+                        <li><strong>FOREIGN KEY:</strong> يربط جدول بجدول ثاني.</li>
+                        <li><strong>UNIQUE:</strong> يمنع التكرار في العمود.</li>
+                        <li><strong>NOT NULL:</strong> يلزم إدخال قيمة.</li>
+                        <li><strong>CHECK:</strong> شرط معين للقيمة.</li>
+                        <li><strong>DEFAULT:</strong> قيمة افتراضية.</li>
+                    </ul>
+                    <div class="sql-example">
+                        <code>CREATE TABLE Orders (<br>    OrderID INT PRIMARY KEY,<br>    CustomerID INT FOREIGN KEY REFERENCES Customers(CustomerID),<br>    OrderDate DATE DEFAULT GETDATE(),<br>    TotalAmount DECIMAL CHECK (TotalAmount > 0)<br>);</code>
+                    </div>
+                    <p>⚠️ بدون قيود تصير قاعدة البيانات مثل الكراسة غير المنظمة.</p>
+                </div>
+            </div>
+
+            <!-- 4. استخدام IF في قواعد البيانات -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-code-branch"></i> 🔹 استخدام IF و CASE</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>⚖️ <span class="highlight">التحكم المنطقي</span> — IF الشرطية و CASE تخلّي الاستعلامات ذكية.</p>
+                    <div class="sql-example">
+                        <code>-- IF في الإجراءات المخزنة (SQL Server)<br>IF EXISTS (SELECT * FROM Students WHERE Age > 25)<br>    PRINT 'يوجد طلاب كبار'<br>ELSE<br>    PRINT 'الكل صغار'<br><br>-- CASE داخل استعلام<br>SELECT FullName, Age,<br>    CASE <br>        WHEN Age >= 18 THEN 'بالغ'<br>        ELSE 'قاصر'<br>    END AS Status<br>FROM Students;</code>
+                    </div>
+                    <p>🧠 CASE هو الحل الأنيق لاستعلامات الشرط بدون ما تكتب برمجة معقدة.</p>
+                </div>
+            </div>
+
+            <!-- 5. الدوال Functions -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-calculator"></i> 🔹 الدوال (Functions)</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>🧮 <span class="highlight">الدوال الجاهزة</span> — اختصر وقتك وعبّر عن البيانات بذكاء.</p>
+                    <ul>
+                        <li><strong>الدوال العددية:</strong> COUNT, SUM, AVG, MAX, MIN</li>
+                        <li><strong>الدوال النصية:</strong> UPPER, LOWER, LEN, SUBSTRING</li>
+                        <li><strong>دوال التاريخ:</strong> YEAR, MONTH, GETDATE</li>
+                    </ul>
+                    <div class="sql-example">
+                        <code>-- عدد الطلاب ومتوسط الأعمار<br>SELECT COUNT(*) AS TotalStudents, AVG(Age) AS AverageAge FROM Students;<br><br>-- دوال نصية<br>SELECT UPPER(FullName) FROM Students;<br><br>-- استخراج السنة من التاريخ<br>SELECT YEAR(OrderDate) FROM Orders;</code>
+                    </div>
+                    <p>📊 الدوال تقدر تسوي منها تقارير بدون لا تعقد نفسك.</p>
+                </div>
+            </div>
+
+            <!-- 6. قسم شامل إضافي: أنواع البيانات والمفاتيح -->
+            <div class="card">
+                <div class="card-header" onclick="toggleSection(this)">
+                    <h2><i class="fas fa-cubes"></i> 🔹 شامل وعام - أنواع البيانات + نصائح</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-content">
+                    <p>📚 <span class="highlight">ملف كامل وشامل</span> — أهم أنواع البيانات والممارسات الذهبية.</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1 1 200px;">
+                            <strong>📌 رقمية:</strong> INT, BIGINT, DECIMAL, FLOAT<br>
+                            <strong>📌 نصية:</strong> CHAR, VARCHAR, TEXT<br>
+                            <strong>📌 تاريخ:</strong> DATE, TIME, DATETIME<br>
+                            <strong>📌 منطقية:</strong> BOOLEAN / BIT
+                        </div>
+                        <div style="flex: 1 1 200px;">
+                            <strong>⭐ نصائح عامة:</strong>
+                            <ul>
+                                <li>اختر نوع البيانات الأنسب (ما تسوي VARCHAR(255) عبث).</li>
+                                <li>دائماً حط مفتاح رئيسي.</li>
+                                <li>استخدم الفهارس Indexes على الأعمدة اللي تبحث فيها.</li>
+                                <li>طبّع القيود من البداية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="sql-example" style="margin-top: 15px;">
+                        <code>-- مثال عملي: جدول منتجات بأنواع دقيقة<br>CREATE TABLE Products (<br>    ProductID   INT IDENTITY(1,1) PRIMARY KEY,<br>    ProductName NVARCHAR(100) NOT NULL,<br>    Price       DECIMAL(10,2) CHECK (Price >= 0),<br>    CreatedAt   DATETIME2 DEFAULT SYSDATETIME()<br>);</code>
+                    </div>
+                    <p>🔥 التصميم الصح يبدأ من اختيار النوع المناسب، لا تستهين به.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تذييل فخم -->
+        <footer>
+            <i class="fas fa-database"></i>  SQL فخم — تعلم قواعد البيانات بأناقة  <i class="fas fa-bolt"></i><br>
+            <span style="font-size: 15px;">اضغط على أي قسم لإخفاء أو إظهار المحتوى • تصميم متجاوب</span>
+        </footer>
+    </div>
+
+    <!-- JavaScript للتحكم في إخفاء/إظهار القسم -->
+    <script>
+        function toggleSection(header) {
+            // نبحث عن العنصر الأب (card) ثم نجده content داخل نفس البطاقة
+            const card = header.closest('.card');
+            const content = card.querySelector('.card-content');
+            const icon = header.querySelector('.toggle-icon');
+            
+            // Toggle class hidden
+            content.classList.toggle('hidden');
+            
+            // تغيير شكل السهم حسب الحالة
+            if (content.classList.contains('hidden')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-left'); // سهم لليسار يعني مطوي
+            } else {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // اختياري: نجعل جميع الأقسام مفتوحة افتراضياً، لكن لو حبينا نبدأ بكل شيء مفتوح ما نضيف hidden
+        // الوضع الحالي: كل الأقسام مفتوحة. تقدر تعدل حسب رغبتك.
+    </script>
+
+    <!-- لضمان رؤية جميلة في كل الأجهزة، نضبط شوية حساسات إضافية -->
+    <script>
+        (function() {
+            // تأكد أن الأيقونات مضبوطة، وأضف سلاسة في حال كان المحتوى مخفي من البداية (ما سوينا hidden)
+            // عادي كلها مفتوحة.
+            console.log("موقع SQL فخم جاهز!");
+        })();
+    </script>
+</body>
+</html>
